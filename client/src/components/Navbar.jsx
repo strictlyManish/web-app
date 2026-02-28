@@ -1,6 +1,15 @@
+import {
+  AudioLines,
+  AudioWaveform,
+  CircleUserRound,
+  Heart,
+  House,
+} from "lucide-react";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate();
   useEffect(() => {
     const menu = document.getElementById("menu");
     const openBtn = document.getElementById("openMenu");
@@ -17,24 +26,23 @@ function Navbar() {
 
   return (
     <>
-      {/* Desktop Navbar */}
-      <header className="hidden md:flex items-center justify-between px-6 py-3 md:py-4 shadow max-w-2xl rounded-full mx-auto w-full bg-white/10 backdrop-blur-lg border border-white/20 fixed top-4 left-1/2 -translate-x-1/2 z-50">
-        <a href="*" className="font-semibold">
-          Pezzy
+      <header className="hidden md:flex items-center justify-between px-5 py-3 md:py-4 shadow max-w-xl rounded-full mx-auto w-full bg-white/10 backdrop-blur-lg border border-white/20 fixed top-4 left-1/2 -translate-x-1/2 z-50">
+        <a href="/" className="font-semibold bg-pink-600 p-2 rounded-full">
+          <AudioWaveform />
         </a>
 
         <nav className="flex gap-8 text-gray-300 text-sm font-normal">
           <a className="hover:text-gray-600" href="#">
-            Products
+            <House />
           </a>
           <a className="hover:text-gray-600" href="#">
-            Customer Stories
+            <AudioLines />
           </a>
           <a className="hover:text-gray-600" href="#">
-            Pricing
+            <Heart />
           </a>
-          <a className="hover:text-gray-600" href="#">
-            Docs
+          <a className="hover:text-gray-600" href="/profile">
+            <CircleUserRound />
           </a>
         </nav>
 
@@ -96,7 +104,10 @@ function Navbar() {
           </svg>
         </a>
 
-        <a className="text-sm font-medium" href="#">
+        <a
+          className="text-sm font-medium bg-pink-500 px-2 py-2 rounded-full"
+          href="#"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -107,14 +118,13 @@ function Navbar() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="lucide lucide-folder-clock"
+            className="lucide lucide-circle-plus-icon lucide-circle-plus"
           >
-            <path d="M16 14v2.2l1.6 1" />
-            <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" />
-            <circle cx="16" cy="16" r="6" />
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 12h8" />
+            <path d="M12 8v8" />
           </svg>
         </a>
-
         <button id="openMenu" className="text-gray-100">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -131,6 +141,24 @@ function Navbar() {
             <path d="M2 7v10" />
             <path d="M6 5v14" />
             <rect width="12" height="18" x="10" y="3" rx="2" />
+          </svg>
+        </button>
+        <button onClick={() => navigate("/profile")} className="text-gray-100">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-circle-user-round-icon lucide-circle-user-round"
+          >
+            <path d="M18 20a6 6 0 0 0-12 0" />
+            <circle cx="12" cy="10" r="4" />
+            <circle cx="12" cy="12" r="10" />
           </svg>
         </button>
       </nav>

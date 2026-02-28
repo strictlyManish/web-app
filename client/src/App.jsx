@@ -1,10 +1,12 @@
 import React from 'react'
 import Navbar from './components/Navbar'
+import MainRoutes from "./routes/MainRoutes";
 
 function App() {
   return (
-    <div className='bg-[#1C2B33] h-screen px-5 py-2 text-gray-100'>
+    <div className='bg-[#0c1216] text-gray-100'>
       <Navbar/>
+      <MainRoutes/>
     </div>
   )
 }
